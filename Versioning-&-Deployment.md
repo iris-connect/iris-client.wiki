@@ -7,7 +7,7 @@ According to Git-flow we have the following permanent branches with special role
 * `main`: Reflects the current productive status. When a release candidate is well tested, it can be merged (from `release`) to `main`. This will result in creating a productive release.
 Furthermore hot fix branches can be created from the main branch, when critical bugs have to be fixed. After merging them back to `main` they should be also merged back to `release` and `develop`.
 ### Determining version string
-The version number follows the pattern `major.minor.patch[-postfix]` ([Semantic Versioning](https://semver.org/)) and is determined by semantic-release automatically from analyzing the commit comments by scanning for special keywords. Therefore we have the important convention to choose on of the following key words as first statement in each commit message (followed by a colon):
+The version number follows the pattern `major.minor.patch[-postfix]` ([Semantic Versioning](https://semver.org/)) and is determined by semantic-release automatically from analyzing the commit comments by scanning for special keywords. Therefore we have the important convention to choose one of the following key words as first statement in each commit message (followed by a colon):
 * chore: TO BE DESCRIBED
 * fix: for bug fixes, leads to increment in patch
 * feat: for features, leads to increment in minor
@@ -24,3 +24,4 @@ The services / deployment units are bundled as docker images and uploaded to a p
 
 # Deployment
 Deployment is automated with help from [GitHub Actions](https://docs.github.com/en/actions), Maven, Docker and [Watchtower](https://containrrr.dev/watchtower/).
+Currently only the IRIS client images with 'develop' tag are deployed on the DEV-Environment. This is achieved by a tool named Watchtower, which is itself a docker container running on the target machine. It polls every 60 seconds for updates of the concerned images at docker hub.
