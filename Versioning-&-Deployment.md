@@ -21,9 +21,9 @@ The services / deployment units are bundled as docker images and uploaded to a p
   * major.minor-latest (floating tag)
   * major-latest (floating tag)
   * fix string 'latest' (floating tag)
-In case of a release additionally:
-  * major.minor (floating tag)
-  * major (floating tag)
+  * In case of a release additionally:
+    * major.minor (floating tag)
+    * major (floating tag)
 
 # Deployment
 Deployment is automated with help from [GitHub Actions](https://docs.github.com/en/actions), Maven, Docker and [Watchtower](https://containrrr.dev/watchtower/).
